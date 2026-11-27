@@ -15,7 +15,7 @@ export default function Card({ app, isFavorite, onOpen, onToggleFavorite }: Card
         const nuevaVentana = window.open(
             "about:blank",
             "_blank",
-            "popup=yes,width=1200,height=800"
+            "popup=yes,width=1500,height=800"
         );
 
         if (!nuevaVentana) {
