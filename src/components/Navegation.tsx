@@ -88,7 +88,6 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <span>Favoritos</span>
                     {favorites.length > 0 && <span className="favorite-count">{favorites.length}</span>}
                 </button>
-                <div className="nav-spacer" />
                 <div className="nav-dropdown">
                     <button
                         className={`nav-item ${menu === "notifications" ? "selected" : ""}`}
