@@ -258,6 +258,7 @@
 }
 .nav-dropdown {
   position: relative;
+  z-index: 20;
 }
 .dropdown {
   position: absolute;
