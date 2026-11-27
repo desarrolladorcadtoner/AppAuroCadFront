@@ -1,0 +1,10 @@
+{
+  "description": "Comparte y organiza los archivos y recursos necesarios para que los equipos de frontend puedan iniciar sus proyectos con todo lo que necesitan.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
