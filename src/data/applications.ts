@@ -93,7 +93,7 @@ export const applications: Application[] = [
     name: "MantenimientoCad",
     icon: "wrench",
     color: "gray",
-    category: "Personal y gestión",
+    category: "Operaciones",
   },
   {
     id: 10,
