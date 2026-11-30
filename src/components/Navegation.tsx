@@ -18,10 +18,11 @@ interface NavegationProps {
     // Se usan para marcar el departamento activo y avisar a App cuando cambia la selección.
     selectedDepartmentId: number | null;
     onSelectDepartment: (idDepartamento: number) => void;
+    helpOpen: boolean;
 }
 
 // Navegación principal, filtros de área, favoritos y ayuda.
-function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal, selectedDepartmentId, onSelectDepartment }: NavegationProps) {
+function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal, selectedDepartmentId, onSelectDepartment, helpOpen }: NavegationProps) {
     // Guarda los departamentos para construir el menú desplegable.
     const [departamentosData, setDepartamentosData] = useState<Departamento[]>([])
 
@@ -117,7 +118,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                 </button>*/}
                 <div className="nav-dropdown">
                     <button
-                        className={`nav-item ${menu === "notifications" ? "selected" : ""}`}
+                        className={`nav-item ${menu === "notifications" ? "active" : ""}`}
                         aria-expanded={menu === "notifications"}
                         aria-label={`Notificaciones, ${notifications.length} sin leer`}
                         onClick={() => setMenu(menu === "notifications" ? null : "notifications")}
@@ -161,7 +162,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     )}
                 </div>
                 <button
-                    className="nav-item"
+                    className={`nav-item ${helpOpen ? "active" : ""}`}
                     onClick={() => {
                         setModal({ type: "help" });
                         setMenu(null);

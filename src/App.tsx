@@ -196,6 +196,7 @@ export default function App() {
         setModal={setModal}
         selectedDepartmentId={selectedDepartmentId}
         onSelectDepartment={selectDepartment}
+        helpOpen={modal?.type === "help"}
       />
       <SectionCard
         query={query}
