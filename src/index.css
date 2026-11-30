@@ -1250,3 +1250,7 @@
 .gray.application-card:hover {
   border-color: #b9c1cb;
 }
+.departamentos-list {
+  max-height: 250px;
+  overflow-y: auto;
+}

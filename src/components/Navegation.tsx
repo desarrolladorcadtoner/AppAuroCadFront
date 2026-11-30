@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Category } from "../data/applications";
 import { Icon } from "./Icon";
-
+import { departamentos } from "@/services/departamento"
+import type { Departamento } from "@/types/menu";
 interface NavegationProps {
     reset: () => void;
     menuRef: React.RefObject<HTMLDivElement | null>;
@@ -18,6 +19,22 @@ interface NavegationProps {
 
 // Navegación principal, filtros de área, favoritos y ayuda.
 function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal }: NavegationProps) {
+    const [departamentosData, setDepartamentosData] = useState<Departamento[]>([])
+
+    useEffect(() => {
+        const cargarDepartamentos = async () => {
+            try {
+                const response = await departamentos();
+                setDepartamentosData(response);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        cargarDepartamentos();
+    }, []);
+
+
+
     // Notificaciones temporales que se muestran en el menú lateral.
     const [notifications, setNotifications] = useState([
         {
@@ -47,7 +64,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <Icon name="home" size={21} />
                     <span>Inicio</span>
                 </button>
-                <div className="nav-dropdown"> 
+                <div className="nav-dropdown">
                     <button
                         className={`nav-item ${menu === "apps" || category !== categories[0] ? "selected" : ""}`}
                         aria-expanded={menu === "apps"}
@@ -59,20 +76,23 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     </button>
                     {menu === "apps" && (
                         <div className="dropdown category-menu">
-                            <p>EXPLORAR POR ÁREA</p>
-                            {categories.map((item) => (
-                                <button
-                                    key={item}
-                                    onClick={() => {
-                                        setCategory(item);
-                                        setView("all");
-                                        setMenu(null);
-                                    }}
-                                >
-                                    <span>{item}</span>
-                                    {item === category && <Icon name="check" size={16} />}
-                                </button>
-                            ))}
+                            <p>EXPLORAR POR DEPARTAMENTO</p>
+
+                            <div className="departamentos-list">
+                                {departamentosData
+                                //.filter((item)=>![23].includes(item.DepartamentoId))  //este filtro esta en caso de que se requiera no mostrar uno o varios departamentos
+                                .map((item) => (
+                                    <button
+                                        key={item.DepartamentoId}
+                                        onClick={() => {
+                                            console.log(item.DepartamentoId);
+                                            setMenu(null);
+                                        }}
+                                    >
+                                        <span>{item.DepartamentoNombre}</span>
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     )}
                 </div>
