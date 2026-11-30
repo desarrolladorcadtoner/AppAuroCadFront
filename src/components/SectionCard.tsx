@@ -10,6 +10,8 @@ interface SectionCardProps {
     category: Category;
     favorites: number[];
     reset: () => void;
+    // Mensaje exacto del API cuando el departamento seleccionado no tiene menús.
+    emptyMessage?: string | null;
     onOpenApp: (app: Application) => void;
     onToggleFavorite: (id: number) => void;
 }
@@ -23,6 +25,7 @@ export default function SectionCard({
     category,
     favorites,
     reset,
+    emptyMessage = null,
     onOpenApp,
     onToggleFavorite,
 }: SectionCardProps) {
@@ -71,7 +74,13 @@ export default function SectionCard({
                         />
                     ))}
                 </div>
-                {apps.length === 0 && (
+                {/* El estado vacío del departamento muestra solo el mensaje del servidor. */}
+                {emptyMessage && (
+                    <div className="empty-state department-empty-state" role="status">
+                        <p>{emptyMessage}</p>
+                    </div>
+                )}
+                {!emptyMessage && apps.length === 0 && (
                     <div className="empty-state">
                         <div>
                             <Icon name={view === "favorites" && !query ? "star" : "search"} size={30} />

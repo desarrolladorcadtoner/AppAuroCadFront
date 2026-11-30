@@ -33,14 +33,15 @@ export interface DepartamentosApiResponse {
     data: DepartamentosData;
 }
 
-// Respuesta de menús limitada a un departamento.
+// Menús y departamento devueltos para una selección concreta.
 export interface MenuPorDepartamentoData {
     departamento: Departamento;
     menus: Menu[];
 }
 
-// Sobre externo del endpoint de menús por departamento.
+// Respuesta del endpoint, incluido el mensaje cuando no hay menús asignados.
 export interface MenuPorDepartamentoResponse {
     status: string;
+    message?: string;
     data: MenuPorDepartamentoData;
 }

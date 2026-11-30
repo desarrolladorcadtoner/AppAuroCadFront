@@ -15,13 +15,18 @@ interface NavegationProps {
     menu: "apps" | "notifications" | "profile" | null;
     setMenu: (menu: "apps" | "notifications" | "profile" | null) => void;
     setModal: (modal: { type: "help" | "logout" }) => void;
+    // Se usan para marcar el departamento activo y avisar a App cuando cambia la selección.
+    selectedDepartmentId: number | null;
+    onSelectDepartment: (idDepartamento: number) => void;
 }
 
 // Navegación principal, filtros de área, favoritos y ayuda.
-function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal }: NavegationProps) {
+function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal, selectedDepartmentId, onSelectDepartment }: NavegationProps) {
+    // Guarda los departamentos para construir el menú desplegable.
     const [departamentosData, setDepartamentosData] = useState<Departamento[]>([])
 
     useEffect(() => {
+        // Solicita al API los departamentos disponibles al montar la navegación.
         const cargarDepartamentos = async () => {
             try {
                 const response = await departamentos();
@@ -58,7 +63,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
         <div className="navigation" ref={menuRef}>
             <nav className="nav-content" aria-label="Navegación principal">
                 <button
-                    className={`nav-item ${view === "all" && category === categories[0] ? "active" : ""}`}
+                    className={`nav-item ${selectedDepartmentId === null && view === "all" && category === categories[0] ? "active" : ""}`}
                     onClick={reset}
                 >
                     <Icon name="home" size={21} />
@@ -66,7 +71,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                 </button>
                 <div className="nav-dropdown">
                     <button
-                        className={`nav-item ${menu === "apps" || category !== categories[0] ? "selected" : ""}`}
+                        className={`nav-item ${selectedDepartmentId !== null ? "active" : menu === "apps" || category !== categories[0] ? "selected" : ""}`}
                         aria-expanded={menu === "apps"}
                         onClick={() => setMenu(menu === "apps" ? null : "apps")}
                     >
@@ -84,8 +89,10 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                                 .map((item) => (
                                     <button
                                         key={item.DepartamentoId}
+                                        aria-pressed={selectedDepartmentId === item.DepartamentoId}
                                         onClick={() => {
-                                            console.log(item.DepartamentoId);
+                                            // Envía el ID elegido a App para cargar sus menús.
+                                            onSelectDepartment(item.DepartamentoId);
                                             setMenu(null);
                                         }}
                                     >

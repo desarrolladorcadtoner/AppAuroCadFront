@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { applications, categories, type Application, type Category } from "./data/applications";
 import { menuApps } from "./services/dataEmergente";
+import { menuPorDepartamento } from "./services/departamento";
 import HeaderCad from "./components/HeaderCad";
 import Navegation from "./components/Navegation";
 import SectionCard from "./components/SectionCard";
@@ -8,7 +9,7 @@ import ModalMessage from "./components/ModalMessage";
 
 type Modal = { type: "app"; app: Application } | { type: "help" } | { type: "logout" } | null;
 
-// Estado central y composición de las secciones principales del portal.
+// Mantiene el estado global del portal y conecta sus componentes principales.
 export default function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("Todas las aplicaciones");
@@ -16,30 +17,35 @@ export default function App() {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [menu, setMenu] = useState<"apps" | "notifications" | "profile" | null>(null);
   const [modal, setModal] = useState<Modal>(null);
+  // Guarda el catálogo completo que se muestra cuando no hay un departamento seleccionado.
   const [appCatalog, setAppCatalog] = useState<Application[]>(applications);
+  // null significa que no hay filtro; [] significa que el departamento no tiene menús.
+  const [departmentApps, setDepartmentApps] = useState<Application[] | null>(null);
+  const [selectedDepartmentId, setSelectedDepartmentId] = useState<number | null>(null);
+  const [emptyDepartmentMessage, setEmptyDepartmentMessage] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  // Permite ignorar una respuesta si el usuario selecciona otro departamento antes de recibirla.
+  const departmentRequestId = useRef(0);
 
   useEffect(() => {
-    // Evita actualizar el estado si el componente se desmonta antes de recibir la respuesta.
     let cancelled = false;
 
-    // Solicita el menú una vez al montar App; el API proporciona descripciones y enlaces.
+    // Carga descripciones y enlaces para el catálogo completo al abrir el portal.
     const loadMenuApps = async () => {
       try {
         const data = await menuApps();
-        // Indexa la respuesta por MenuId para encontrar cada aplicación usando su id local.
+        // Indexa los menús por MenuId para relacionarlos rápidamente con el catálogo local.
         const menuById = new Map(data.menus.map((item) => [item.MenuId, item]));
 
-        // Ignora la respuesta tardía si el efecto ya se limpió.
+        // Evita actualizar el estado si el componente se desmontó durante la petición.
         if (cancelled) return;
 
-        // Conserva los metadatos visuales locales y completa descripción y URL con el API.
         setAppCatalog(
           applications.map((app) => {
             const remoteApp = menuById.get(app.id);
-            // Sin coincidencia de ID, conserva la aplicación sin datos remotos.
             if (!remoteApp) return app;
 
+            // Combina la apariencia local con la descripción y URL que devuelve el API.
             return {
               ...app,
               description: remoteApp.MenuDescripcion?.trim() || undefined,
@@ -48,12 +54,12 @@ export default function App() {
           }),
         );
       } catch (error) {
-        // La lista base sigue visible aunque el API no responda.
+        // Si falla esta consulta, el catálogo base permanece visible.
         console.error("No se pudo cargar el menú de aplicaciones.", error);
       }
     };
 
-    // Inicia la promesa sin convertir el efecto en async; React recibe la limpieza.
+    // Inicia la petición y deja que React reciba la función de limpieza del efecto.
     void loadMenuApps();
     return () => {
       cancelled = true;
@@ -81,15 +87,72 @@ export default function App() {
     setFavorites((previous) =>
       previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id],
     );
-  // Restablece la búsqueda, categoría, vista y menú al inicio.
+
+  // Vuelve al catálogo completo y limpia la selección y los filtros.
   const reset = () => {
+    departmentRequestId.current += 1;
+    setDepartmentApps(null);
+    setSelectedDepartmentId(null);
+    setEmptyDepartmentMessage(null);
     setQuery("");
     setCategory("Todas las aplicaciones");
     setView("all");
     setMenu(null);
   };
+
+  // Solicita al API y muestra únicamente los menús del departamento elegido.
+  const selectDepartment = async (idDepartamento: number) => {
+    const requestId = ++departmentRequestId.current;
+    setSelectedDepartmentId(idDepartamento);
+    setEmptyDepartmentMessage(null);
+    setQuery("");
+    setCategory(categories[0]);
+    setView("all");
+
+    try {
+      const response = await menuPorDepartamento(idDepartamento);
+      // Descarta la respuesta si ya se inició una consulta más reciente.
+      if (requestId !== departmentRequestId.current) return;
+
+      // El catálogo local aporta nombre, icono, color y categoría que el API no envía.
+      const localAppsById = new Map(applications.map((app) => [app.id, app]));
+      // El API devuelve la lista dentro de data.menus; esa lista define qué tarjetas mostrar.
+      const menus = response.data.menus ?? [];
+      const selectedApps = menus.map((item) => {
+        const localApp = localAppsById.get(item.MenuId);
+        // Combina el contenido del API con la apariencia local o valores visuales genéricos.
+        return {
+          id: item.MenuId,
+          name: localApp?.name ?? item.MenuDescripcion,
+          description: item.MenuDescripcion?.trim() || undefined,
+          href: item.MenuUrl?.trim() || undefined,
+          icon: localApp?.icon ?? "folder",
+          color: localApp?.color ?? "gray",
+          category: localApp?.category ?? "Operaciones",
+          branded: localApp?.branded,
+        } satisfies Application;
+      });
+
+      setDepartmentApps(selectedApps);
+      if (selectedApps.length === 0) {
+        // Muestra el mensaje recibido sin añadirle texto cuando el API no devuelve menús.
+        setEmptyDepartmentMessage(
+          response.message ?? "Tu departamento aún no cuenta con menús asignados.",
+        );
+      }
+    } catch (error) {
+      // Si falla la consulta, quita el filtro y conserva visible el catálogo completo.
+      if (requestId !== departmentRequestId.current) return;
+      console.error("No se pudieron cargar los menús del departamento.", error);
+      setSelectedDepartmentId(null);
+      setDepartmentApps(null);
+    }
+  };
+
+  // Usa los menús del departamento o, si no hay selección, todos los del portal.
+  const catalog = departmentApps ?? appCatalog;
   // Filtra por favoritos y categoría; la búsqueda ignora acentos y mayúsculas.
-  const filteredApps = appCatalog.filter(
+  const filteredApps = catalog.filter(
     (app) =>
       (view !== "favorites" || favorites.includes(app.id)) &&
       (category === "Todas las aplicaciones" || app.category === category) &&
@@ -104,7 +167,8 @@ export default function App() {
             .toLowerCase(),
         ),
   );
-  // Abre el enlace recibido del API o muestra el modal si la aplicación no tiene URL.
+
+  // Abre el enlace del API o muestra la vista previa si la aplicación no tiene URL.
   const openApp = (app: Application) => {
     if (!app.href) {
       setModal({ type: "app", app });
@@ -130,6 +194,8 @@ export default function App() {
         menu={menu}
         setMenu={setMenu}
         setModal={setModal}
+        selectedDepartmentId={selectedDepartmentId}
+        onSelectDepartment={selectDepartment}
       />
       <SectionCard
         query={query}
@@ -141,6 +207,7 @@ export default function App() {
         reset={reset}
         onOpenApp={openApp}
         onToggleFavorite={toggleFavorite}
+        emptyMessage={emptyDepartmentMessage}
       />
       <ModalMessage modal={modal} setModal={setModal} favorites={favorites} toggleFavorite={toggleFavorite} />
       <div className="background-waves" aria-hidden="true">

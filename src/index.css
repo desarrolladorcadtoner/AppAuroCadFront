@@ -1254,3 +1254,16 @@
   max-height: 250px;
   overflow-y: auto;
 }
+/* Presenta sin texto adicional la respuesta vacía de un departamento. */
+.department-empty-state > p {
+  margin: 0;
+  max-width: 520px;
+  padding: 24px 30px;
+  border: 1px solid #dce9f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px #073c6c0d;
+  color: #526981;
+  font-weight: 600;
+  line-height: 1.6;
+}
