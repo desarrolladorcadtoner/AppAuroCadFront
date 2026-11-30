@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { Category } from "../data/applications";
 import { Icon } from "./Icon";
 
-
 interface NavegationProps {
     reset: () => void;
     menuRef: React.RefObject<HTMLDivElement | null>;
@@ -11,14 +10,15 @@ interface NavegationProps {
     category: Category;
     setCategory: (category: Category) => void;
     categories: Category[];
-    favorites: string[];
+    favorites: number[];
     menu: "apps" | "notifications" | "profile" | null;
     setMenu: (menu: "apps" | "notifications" | "profile" | null) => void;
     setModal: (modal: { type: "help" | "logout" }) => void;
 }
 
+// Navegación principal, filtros de área, favoritos y ayuda.
 function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal }: NavegationProps) {
-
+    // Notificaciones temporales que se muestran en el menú lateral.
     const [notifications, setNotifications] = useState([
         {
             title: "Bienvenido a APP AURO",
@@ -47,7 +47,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <Icon name="home" size={21} />
                     <span>Inicio</span>
                 </button>
-                <div className="nav-dropdown">
+                <div className="nav-dropdown"> 
                     <button
                         className={`nav-item ${menu === "apps" || category !== categories[0] ? "selected" : ""}`}
                         aria-expanded={menu === "apps"}
@@ -76,7 +76,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                         </div>
                     )}
                 </div>
-                <button
+                {/*<button
                     className={`nav-item ${view === "favorites" ? "active" : ""}`}
                     onClick={() => {
                         setView("favorites");
@@ -87,7 +87,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <Icon name="star" size={21} />
                     <span>Favoritos</span>
                     {favorites.length > 0 && <span className="favorite-count">{favorites.length}</span>}
-                </button>
+                </button>*/}
                 <div className="nav-dropdown">
                     <button
                         className={`nav-item ${menu === "notifications" ? "selected" : ""}`}
@@ -159,4 +159,5 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
         </div>
     );
 }
+
 export default Navegation;

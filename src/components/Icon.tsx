@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+// Nombres de icono permitidos en los componentes del portal.
 export type IconName =
   | "home"
   | "grid"
@@ -25,8 +26,10 @@ export type IconName =
   | "close"
   | "check"
   | "user"
+  | "wrench"
   | "arrow";
 
+// Dibujo SVG asociado a cada nombre de icono.
 const paths: Record<IconName, React.ReactNode> = {
   home: (
     <>
@@ -155,9 +158,11 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M4 22v-2a8 8 0 0 1 16 0v2" />
     </>
   ),
+  wrench: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.7 6.7a2.1 2.1 0 0 1-3-3l6.7-6.7a6 6 0 0 1 7.9-7.9z" />,
   arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
 };
 
+// Renderiza un icono SVG reutilizable con tamaño y clase opcionales.
 export function Icon({
   name,
   size = 24,
