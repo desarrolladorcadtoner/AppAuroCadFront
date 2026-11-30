@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 import { Application } from "@/data/applications";
 
+// Tipos de contenido que puede mostrar el diálogo.
 export type ModalState =
     | { type: "app"; app: Application }
     | { type: "help" }
@@ -11,15 +12,17 @@ export type ModalState =
 interface ModalCadProps {
     modal: ModalState;
     setModal: Dispatch<SetStateAction<ModalState>>;
-    favorites: string[];
-    toggleFavorite: (id: string) => void;
+    favorites: number[];
+    toggleFavorite: (id: number) => void;
 }
 
+// Diálogo para detalles de aplicaciones, ayuda y cierre de sesión.
 function ModalMessage({ modal, setModal, favorites, toggleFavorite }: ModalCadProps) {
 
     const modalRef = useRef<HTMLDialogElement>(null);
     const lastFocused = useRef<HTMLElement | null>(null);
 
+    // Sincroniza el estado React con el diálogo nativo y restaura el foco.
     useEffect(() => {
         const dialog = modalRef.current;
 
@@ -88,7 +91,7 @@ function ModalMessage({ modal, setModal, favorites, toggleFavorite }: ModalCadPr
                             <p>Busca por nombre o explora las áreas desde Aplicaciones.</p>
                         </div>
                     </div>
-                    <div className="help-item">
+                    {/*<div className="help-item">
                         <Icon name="star" />
                         <div>
                             <h3>Crea tu acceso rápido</h3>
@@ -96,7 +99,7 @@ function ModalMessage({ modal, setModal, favorites, toggleFavorite }: ModalCadPr
                                 Marca la estrella de una aplicación y consúltala en Favoritos durante esta sesión.
                             </p>
                         </div>
-                    </div>
+                    </div>*/}
                     <div className="info-note">
                         ¿Necesitas acceso a un sistema? Contacta al área de Sistemas.
                     </div>

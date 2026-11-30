@@ -8,12 +8,13 @@ interface SectionCardProps {
     apps: Application[];
     view: "all" | "favorites";
     category: Category;
-    favorites: string[];
+    favorites: number[];
     reset: () => void;
     onOpenApp: (app: Application) => void;
-    onToggleFavorite: (id: string) => void;
+    onToggleFavorite: (id: number) => void;
 }
 
+// Presenta bienvenida, búsqueda, catálogo y estado vacío.
 export default function SectionCard({
     query,
     setQuery,

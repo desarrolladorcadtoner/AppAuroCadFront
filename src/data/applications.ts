@@ -1,17 +1,19 @@
 import type { IconName } from "../components/Icon";
 
+// Categorías disponibles para organizar el catálogo.
 export type Category =
   | "Todas las aplicaciones"
   | "Administración y finanzas"
   | "Operaciones"
   | "Personal y gestión";
 
+// Metadatos visuales locales; la descripción y URL llegan del API.
 export interface Application {
-  id: string;
+  id: number;
   name: string;
-  description: string;
+  description?: string;
   icon: IconName;
-  color: "blue" | "pink" | "light";
+  color: "blue" | "pink" | "light"| "gray";
   category: Exclude<Category, "Todas las aplicaciones">;
   branded?: boolean;
   /** Añadir aquí la URL real cuando el módulo esté disponible. */
@@ -25,124 +27,114 @@ export const categories: Category[] = [
   "Personal y gestión",
 ];
 
+// Catálogo base que conserva nombres, iconos, colores y categorías.
 export const applications: Application[] = [
   {
-    id: "rh",
+    id: 1,
     name: "AuroRH",
-    description:
-      "Sistema de control de empleados, reclutamiento, procesamiento de nómina y expedientes.",
     icon: "users",
     color: "blue",
     branded: true,
     category: "Personal y gestión",
   },
   {
-    id: "activos",
+    id: 2,
     name: "AuroActivos",
-    description: "Sistema de control de activos, control de gastos a los mismos y sus expedientes.",
     icon: "folder",
     color: "blue",
     category: "Operaciones",
   },
   {
-    id: "cxc",
+    id: 3,
     name: "AuroCxC",
-    description:
-      "CRM de cobranza vencida, historial de contactos de cobranza, indicadores de recuperación y vencimiento.",
     icon: "coins",
     color: "blue",
     branded: true,
     category: "Administración y finanzas",
   },
   {
-    id: "costo",
+    id: 4,
     name: "Costo Por Página",
-    description:
-      "Control de contratos de equipo en comodato, facturación de los excedentes, consumos y servicios cargados.",
     icon: "invoice",
     color: "pink",
     category: "Administración y finanzas",
   },
   {
-    id: "trafico",
+    id: 5,
     name: "AuroTráfico",
-    description: "Rastreo de unidades, entregas y mesa de control de las mismas.",
     icon: "truck",
     color: "blue",
     category: "Operaciones",
   },
   {
-    id: "indicadores",
+    id: 6,
     name: "AuroIndicadores",
-    description: "Indicadores de ventas diaria y mensual.",
     icon: "trend",
     color: "pink",
     category: "Administración y finanzas",
   },
   {
-    id: "ventas",
+    id: 7,
     name: "AuroVentas",
-    description: "Control de ventas, pedidos, seguimiento y estadísticas de venta.",
+  
     icon: "chart",
     color: "blue",
     category: "Operaciones",
   },
   {
-    id: "documentos",
+    id: 8,
     name: "Control de Documentos",
-    description:
-      "Conciliación y seguimiento de entrada de documentos, ingresos, egresos, notas de crédito y comprobantes de pago.",
     icon: "monitor",
     color: "blue",
     category: "Administración y finanzas",
   },
   {
-    id: "gerencial",
+    id: 9,
+    name: "MantenimientoCad",
+    icon: "wrench",
+    color: "gray",
+    category: "Personal y gestión",
+  },
+  {
+    id: 10,
     name: "Gestión gerencial",
-    description: "Gestión gerencial.",
     icon: "settings",
     color: "pink",
     category: "Personal y gestión",
   },
   {
-    id: "security",
+    id: 11,
     name: "AuroSecurity",
-    description:
-      "Consulta de aperturas y cierres de sucursales y CEDIS, integradas a plataforma Virtual Key Pad.",
     icon: "shield",
     color: "pink",
     category: "Operaciones",
   },
   {
-    id: "fin",
+    id: 12,
     name: "AuroFin",
-    description: "Captura de estados diarios de bancos.",
     icon: "bank",
     color: "blue",
     branded: true,
     category: "Administración y finanzas",
   },
   {
-    id: "egresos",
+    id: 13,
     name: "AuroEgresos",
-    description: "Captura de cuentas por pagar y vencimientos.",
     icon: "invoice",
     color: "pink",
     branded: true,
     category: "Administración y finanzas",
   },
   {
-    id: "tramites",
+    id: 16,
     name: "TRÁMITES",
-    description: "Solicitudes y seguimiento de trámites internos.",
     icon: "clipboard",
     color: "light",
     category: "Personal y gestión",
   },
   {
-    id: "estados",
-    name: "Estados Financieros",
-    description: "Consulta de estados financieros.",
+    id: 15,
+    name: "AuroNom035",
     icon: "report",
     color: "blue",
     category: "Administración y finanzas",

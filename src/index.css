@@ -39,6 +39,7 @@
   }
 }
 
+/* Fondo global y contexto de capas de la página. */
 .portal {
   min-height: 100dvh;
   position: relative;
@@ -48,6 +49,7 @@
     radial-gradient(ellipse at 90% 33%, #fff 0%, transparent 65%),
     linear-gradient(115deg, #e8f5ff 0%, #f6faff 53%, #e5f2fc 100%);
 }
+/* Estilos del encabezado y su identidad visual. */
 .site-header {
   position: relative;
   z-index: 20;
@@ -181,6 +183,7 @@
   place-items: center;
   background: #fff;
 }
+/* Barra de navegación y controles de sección. */
 .navigation {
   background: linear-gradient(100deg, #064575, #063b6b);
   border-top: 1px solid #33aee340;
@@ -361,6 +364,7 @@
   margin: 0 auto 12px;
   color: #00a5dc;
 }
+/* Ancho y disposición del contenido principal. */
 .main-content {
   max-width: 1456px;
   padding: 0 48px;
@@ -485,6 +489,7 @@
   color: #8498ad;
   font-size: 11px;
 }
+/* Distribución adaptable de las tarjetas de aplicaciones. */
 .applications-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -765,6 +770,7 @@
 .primary-button:hover {
   background: #0084b9;
 }
+/* Ventanas de diálogo para ayuda y detalles. */
 .modal {
   position: fixed;
   inset: 0;
@@ -884,8 +890,10 @@
   }
 }
 
+/* Ajustes de espacio para pantallas amplias. */
 @media (min-width: 1550px) {
-  .main-content {
+  /* Ancho y disposición del contenido principal. */
+.main-content {
     padding-top: 10px;
   }
   .welcome {
@@ -900,7 +908,8 @@
     min-height: 112px;
     width: 115px;
   }
-  .applications-grid {
+  /* Distribución adaptable de las tarjetas de aplicaciones. */
+.applications-grid {
     gap: 21px 24px;
   }
   .application-copy h3 {
@@ -910,13 +919,15 @@
     font-size: 12.5px;
   }
 }
+/* Ajustes de navegación y contenido para tabletas. */
 @media (max-width: 1199px) {
   .masthead-content,
   .nav-content {
     padding-left: 30px;
     padding-right: 30px;
   }
-  .main-content {
+  /* Ancho y disposición del contenido principal. */
+.main-content {
     padding: 0 30px;
   }
   .nav-content {
@@ -946,7 +957,8 @@
   .search-field {
     width: 235px;
   }
-  .applications-grid {
+  /* Distribución adaptable de las tarjetas de aplicaciones. */
+.applications-grid {
     gap: 15px;
   }
   .application-link {
@@ -967,6 +979,7 @@
     margin-right: 6px;
   }
 }
+/* Reorganiza las tarjetas en pantallas medianas. */
 @media (max-width: 950px) {
   .masthead {
     height: 73px;
@@ -1029,7 +1042,8 @@
   .search-field {
     width: 220px;
   }
-  .applications-grid {
+  /* Distribución adaptable de las tarjetas de aplicaciones. */
+.applications-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .application-copy h3 {
@@ -1045,6 +1059,7 @@
     width: 100px;
   }
 }
+/* Reduce navegación y tarjetas para pantallas móviles. */
 @media (max-width: 680px) {
   .masthead-content {
     padding: 0 20px;
@@ -1118,7 +1133,8 @@
     width: auto;
     min-width: 0;
   }
-  .main-content {
+  /* Ancho y disposición del contenido principal. */
+.main-content {
     padding: 0 20px;
   }
   .welcome {
@@ -1158,7 +1174,8 @@
   .section-caption {
     display: none;
   }
-  .applications-grid {
+  /* Distribución adaptable de las tarjetas de aplicaciones. */
+.applications-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
@@ -1207,10 +1224,12 @@
     bottom: -190px;
     right: -480px;
   }
-  .modal {
+  /* Ventanas de diálogo para ayuda y detalles. */
+.modal {
     padding: 28px;
   }
 }
+/* Respeta la preferencia del usuario por menos movimiento. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1218,4 +1237,16 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+.gray.application-card {
+  background: linear-gradient(120deg, #fff 15%, #f5f6f8 100%);
+  border-color: #dfe3e8;
+}
+.gray .application-art {
+  background: linear-gradient(140deg, #8993a2, #687486 60%, #4e5968);
+  color: #fff;
+}
+.gray.application-card:hover {
+  border-color: #b9c1cb;
 }

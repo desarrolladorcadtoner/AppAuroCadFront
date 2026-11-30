@@ -4,6 +4,7 @@ import { Icon } from "./Icon";
 interface HeaderCadProps {
     reset: () => void;   
 }
+// Encabezado de marca; sus botones regresan al inicio.
 function HeaderCad({ reset }: HeaderCadProps) {
     
 

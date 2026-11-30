@@ -1,13 +1,14 @@
 
 import axios from "axios";
 
-const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+// Usa /api en el mismo origen; Vite lo reenvía al servidor del API.
 const api = axios.create({
-    baseURL: `${baseUrl}`,
+    baseURL: "/api",
     headers: {
         "Content-Type": "application/json",
     },
 });
+
+
 
 export default api;
