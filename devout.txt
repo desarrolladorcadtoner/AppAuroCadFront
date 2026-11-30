@@ -1,9 +1,0 @@
-
-> figma-make-app@1.0.0 dev C:\Users\Mayra Sillas\Documents\Proyectos\AuroCad
-> vite "--bypass-lock"
-
-
-  [32m[1mVITE[22m v8.4.0[39m  [2mready in [0m[1m267[22m[2m[0m ms[22m
-
-  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3101[22m/[39m
-  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.100.203.120:[1m3101[22m/[39m  [2mEthernet[22m
