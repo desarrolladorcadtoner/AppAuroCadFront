@@ -98,7 +98,7 @@ function ModalMessage({ modal, setModal, favorites, toggleFavorite }: ModalCadPr
                         </div>
                     </div>
                     <div className="info-note">
-                        ¿Necesitas acceso a un sistema? Contacta al área de TI de tu departamento.
+                        ¿Necesitas acceso a un sistema? Contacta al área de Sistemas.
                     </div>
                 </>
             )}

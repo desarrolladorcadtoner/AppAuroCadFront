@@ -15,9 +15,7 @@ export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [menu, setMenu] = useState<"apps" | "notifications" | "profile" | null>(null);
   const [modal, setModal] = useState<Modal>(null);
-  const modalRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const lastFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const dismiss = (event: MouseEvent) => {
@@ -34,15 +32,6 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (modal) {
-      lastFocused.current = document.activeElement as HTMLElement;
-      modalRef.current?.showModal();
-    } else {
-      modalRef.current?.close();
-      lastFocused.current?.focus();
-    }
-  }, [modal]);
 
   const toggleFavorite = (id: string) =>
     setFavorites((previous) =>
@@ -101,6 +90,7 @@ export default function App() {
         onOpenApp={openApp}
         onToggleFavorite={toggleFavorite}
       />
+      <ModalMessage modal={modal} setModal={setModal} favorites={favorites} toggleFavorite={toggleFavorite} />
       <div className="background-waves" aria-hidden="true">
         <div />
         <div />

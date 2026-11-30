@@ -1,3 +1,4 @@
+import { fetchEmergenteData } from "@/services/dataEmergente";
 import type { Application } from "../data/applications";
 import Brand from "./Brand";
 import { Icon } from "./Icon";
@@ -11,6 +12,7 @@ interface CardProps {
 
 export default function Card({ app, isFavorite, onOpen, onToggleFavorite }: CardProps) {
 
+
     const abrirUrl = async () => {
         const nuevaVentana = window.open(
             "about:blank",
@@ -19,22 +21,20 @@ export default function Card({ app, isFavorite, onOpen, onToggleFavorite }: Card
         );
 
         if (!nuevaVentana) {
-            alert("No se pudo abrir la ventana. Por favor, permite ventanas emergentes en tu navegador.");
+            alert("Permite las ventanas emergentes en tu navegador.");
             return;
         }
+
         try {
-            //Aqui agregartemos la api que trae la url de la aplicacion y la abrimos en la nueva ventana
-            /*const response = await fetch("https://cadtonerdistribuidores.com/");
-            const data = await response.json();*/
+            const url = await fetchEmergenteData();
 
-           // nuevaVentana.location.href = data.url;
-
-            nuevaVentana.location.href = "https://cadtonerdistribuidores.com/";
+            nuevaVentana.location.href = url;
         } catch (error) {
             nuevaVentana.close();
             console.error("Error al abrir la URL:", error);
         }
-    }
+    };
+
 
     return (
         <article

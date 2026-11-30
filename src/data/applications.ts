@@ -4,7 +4,7 @@ export type Category =
   | "Todas las aplicaciones"
   | "Administración y finanzas"
   | "Operaciones"
-  | "Personas y gestión";
+  | "Personal y gestión";
 
 export interface Application {
   id: string;
@@ -22,7 +22,7 @@ export const categories: Category[] = [
   "Todas las aplicaciones",
   "Administración y finanzas",
   "Operaciones",
-  "Personas y gestión",
+  "Personal y gestión",
 ];
 
 export const applications: Application[] = [
@@ -34,7 +34,7 @@ export const applications: Application[] = [
     icon: "users",
     color: "blue",
     branded: true,
-    category: "Personas y gestión",
+    category: "Personal y gestión",
   },
   {
     id: "activos",
@@ -102,7 +102,7 @@ export const applications: Application[] = [
     description: "Gestión gerencial.",
     icon: "settings",
     color: "pink",
-    category: "Personas y gestión",
+    category: "Personal y gestión",
   },
   {
     id: "security",
@@ -137,7 +137,7 @@ export const applications: Application[] = [
     description: "Solicitudes y seguimiento de trámites internos.",
     icon: "clipboard",
     color: "light",
-    category: "Personas y gestión",
+    category: "Personal y gestión",
   },
   {
     id: "estados",
