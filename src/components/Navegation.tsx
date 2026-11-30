@@ -47,7 +47,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <Icon name="home" size={21} />
                     <span>Inicio</span>
                 </button>
-                <div className="nav-dropdown">
+                <div className="nav-dropdown"> 
                     <button
                         className={`nav-item ${menu === "apps" || category !== categories[0] ? "selected" : ""}`}
                         aria-expanded={menu === "apps"}
@@ -76,7 +76,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                         </div>
                     )}
                 </div>
-                <button
+                {/*<button
                     className={`nav-item ${view === "favorites" ? "active" : ""}`}
                     onClick={() => {
                         setView("favorites");
@@ -87,7 +87,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                     <Icon name="star" size={21} />
                     <span>Favoritos</span>
                     {favorites.length > 0 && <span className="favorite-count">{favorites.length}</span>}
-                </button>
+                </button>*/}
                 <div className="nav-dropdown">
                     <button
                         className={`nav-item ${menu === "notifications" ? "selected" : ""}`}
