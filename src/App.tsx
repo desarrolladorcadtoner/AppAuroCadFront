@@ -6,6 +6,7 @@ import HeaderCad from "./components/HeaderCad";
 import Navegation from "./components/Navegation";
 import SectionCard from "./components/SectionCard";
 import ModalMessage from "./components/ModalMessage";
+import CharacterPopup from "./components/CharacterPopup";
 
 type Modal = { type: "app"; app: Application } | { type: "help" } | { type: "logout" } | null;
 
@@ -17,6 +18,8 @@ export default function App() {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [menu, setMenu] = useState<"apps" | "notifications" | "profile" | null>(null);
   const [modal, setModal] = useState<Modal>(null);
+  const [characterPopup, setCharacterPopup] = useState<{ text: string; image: string } | null>(null);
+  const characterToggle = useRef(0);
   // Guarda el catálogo completo que se muestra cuando no hay un departamento seleccionado.
   const [appCatalog, setAppCatalog] = useState<Application[]>(applications);
   // null significa que no hay filtro; [] significa que el departamento no tiene menús.
@@ -81,6 +84,21 @@ export default function App() {
       document.removeEventListener("keydown", escape);
     };
   }, []);
+
+  // Cierra automáticamente el popup de personaje a los 3 segundos.
+  useEffect(() => {
+    if (!characterPopup) return;
+    const timer = setTimeout(() => setCharacterPopup(null), 3000);
+    return () => clearTimeout(timer);
+  }, [characterPopup]);
+
+  // Alterna entre las dos imágenes del personaje y muestra el bocadillo.
+  const showCharacter = (text: string) => {
+    const images = ["/images/Dany_ayuda.png", "/images/Alexis_yatevi.png"];
+    const image = images[characterToggle.current % images.length];
+    characterToggle.current += 1;
+    setCharacterPopup({ text, image });
+  };
 
   // Usa el estado más reciente para añadir o quitar el ID de favoritos.
   const toggleFavorite = (id: number) =>
@@ -197,6 +215,7 @@ export default function App() {
         selectedDepartmentId={selectedDepartmentId}
         onSelectDepartment={selectDepartment}
         helpOpen={modal?.type === "help"}
+        onShowCharacter={showCharacter}
       />
       <SectionCard
         query={query}
@@ -211,6 +230,13 @@ export default function App() {
         emptyMessage={emptyDepartmentMessage}
       />
       <ModalMessage modal={modal} setModal={setModal} favorites={favorites} toggleFavorite={toggleFavorite} />
+      {characterPopup && (
+        <CharacterPopup
+          image={characterPopup.image}
+          text={characterPopup.text}
+          onClose={() => setCharacterPopup(null)}
+        />
+      )}
       <div className="background-waves" aria-hidden="true">
         <div />
         <div />

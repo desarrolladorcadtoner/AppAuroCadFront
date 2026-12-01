@@ -7,9 +7,9 @@ import path from 'node:path'
 import siteConfiguration from './.figma/make/site.json' with { type: 'json' }
 
 
-// Vite config — https://vitejs.dev/config/
+// Configuración de Vite — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
+  // .figma/make/deploy-preview pasa `--mode development` para compilaciones de previsualización en caché.
   const emitSourcemaps = mode === 'development'
   // Lee la URL del API para configurar el proxy del servidor local.
   const env = loadEnv(mode, process.cwd(), '')
@@ -38,20 +38,20 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
-      port: parseInt(process.env.PORT || '8443'),
+      port: parseInt(process.env.PORT || '3100'),
       strictPort: true,
       // Mantiene las llamadas del navegador en el mismo origen para evitar CORS.
       proxy: apiOrigin
         ? { '/api': { target: apiOrigin, changeOrigin: true } }
         : undefined,
-      // Tool files are separate from application source and must not trigger preview updates.
+      // Los archivos de herramientas son independientes del código fuente de la aplicación y no deben provocar actualizaciones de previsualización.
       watch: {
         ignored: ['**/.figma/**'],
       },
     },
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
-      port: parseInt(process.env.PORT || '8443'),
+      port: parseInt(process.env.PORT || '3100'),
     },
   }
 })
@@ -83,7 +83,7 @@ type FigmaSiteConfiguration = {
   }
 }
 
-/** Applies /.figma/make/site.json to the generated document shell. */
+/** Aplica /.figma/make/site.json a la plantilla de documento generada. */
 function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   function sanitizeHtmlValue(value: string | undefined): string {
     return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
@@ -97,8 +97,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
 
   const title = config.title ?? "Figma Make App"
   const description = config.description ?? ''
-  // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
-  // support SVG favicons, even though browsers do.
+  // El HTML importado conserva su propio favicon. Los nuevos Makes usan PNG porque Google Search no
+  // admite favicons SVG, aunque los navegadores sí lo hagan.
   const favicon = config.icons?.icon ?? '/images/logo-cadtoner.png'
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
@@ -176,11 +176,11 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             {
               tag: 'script',
               children: `
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', ${JSON.stringify(googleAnalyticsId)});
-`,
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(googleAnalyticsId)});
+              `,
               injectTo: 'head',
             },
           )
@@ -191,23 +191,23 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             {
               tag: 'style',
               children: `
-  .figma-bypass-link {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    z-index: 2147483647;
-    transform: translateY(-150%);
-    border-radius: 6px;
-    background: #111827;
-    color: #fff;
-    padding: 8px 12px;
-    font: 600 14px/1.2 system-ui, sans-serif;
-    text-decoration: none;
-  }
-  .figma-bypass-link:focus {
-    transform: translateY(0);
-  }
-`,
+                .figma-bypass-link {
+                  position: fixed;
+                  top: 8px;
+                  left: 8px;
+                  z-index: 2147483647;
+                  transform: translateY(-150%);
+                  border-radius: 6px;
+                  background: #111827;
+                  color: #fff;
+                  padding: 8px 12px;
+                  font: 600 14px/1.2 system-ui, sans-serif;
+                  text-decoration: none;
+                }
+                .figma-bypass-link:focus {
+                  transform: translateY(0);
+                }
+              `,
               injectTo: 'head',
             },
             {
@@ -229,17 +229,16 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
 }
 
 /**
- * Replay the most recent build error to clients that connect after
- * it was first broadcast. Vite buffers an error payload only while
- * no clients are connected and clears the buffer on the first
- * reconnect (see `bufferedMessage` in `createWebSocketServer`), so
- * if the preview iframe reloads after Vite already delivered an
- * error to a live socket, the new socket misses the payload and
- * the overlay stays hidden even though the build is still broken.
- * We intercept `ws.send` to remember the latest error and replay
- * it on every new connection; the cache clears on a successful
- * `update` or `full-reload` so a stale overlay can't survive a
- * fixed build.
+ * Reenvía el error de compilación más reciente a los clientes que se conectan
+ * después de haberse emitido por primera vez. Vite almacena en búfer un payload
+ * de error solo mientras no hay clientes conectados y limpia el búfer en la
+ * primera reconexión (ver `bufferedMessage` en `createWebSocketServer`), por lo
+ * que si el iframe de previsualización se recarga después de que Vite ya envió
+ * un error a un socket activo, el nuevo socket pierde el payload y el overlay
+ * permanece oculto aunque la compilación siga rota.
+ * Interceptamos `ws.send` para recordar el último error y reenviarlo en cada
+ * nueva conexión; la caché se limpia con un `update` o `full-reload` exitoso
+ * para que un overlay obsoleto no sobreviva a una compilación corregida.
  */
 function figmaErrorOverlayReplay(): Plugin {
   return {
@@ -272,16 +271,16 @@ function figmaErrorOverlayReplay(): Plugin {
 }
 
 /**
- * Reload when a module that previously defined a React Refresh boundary stops
- * defining one. This happens when an agent moves a component into a new file
- * and replaces the old module with a re-export:
+ * Recarga cuando un módulo que antes definía un límite de React Refresh deja de
+ * definirlo. Esto ocurre cuando un agente mueve un componente a un archivo nuevo
+ * y reemplaza el módulo antiguo con una reexportación:
  *
  *   export { default } from './app/App'
  *
- * Vite otherwise accepts the update using the previous module's HMR boundary,
- * but the re-export-only transform no longer registers a replacement for the
- * mounted component family. React reports a successful refresh while leaving
- * the old tree mounted until the page is reloaded.
+ * De lo contrario, Vite acepta la actualización usando el límite HMR del módulo
+ * anterior, pero la transformación de solo reexportación ya no registra un
+ * reemplazo para la familia de componentes montada. React informa un refresco
+ * exitoso mientras deja el árbol antiguo montado hasta que se recarga la página.
  */
 function figmaReactRefreshBoundaryFallback(): Plugin {
   type ModuleNode = import('vite').ModuleNode
@@ -339,15 +338,15 @@ function figmaReactRefreshBoundaryFallback(): Plugin {
 }
 
 /**
- * Serves a blank render-target page at /.figma/make/kit.html that
- * the Figma preview script drives directly. The page exposes a
- * registry of every file matching `storiesGlob` on
- * window.__FIGMA__.stories so the design surface can dynamically
- * import + mount each entry into its own grid view.
+ * Sirve una página en blanco de destino de renderizado en /.figma/make/kit.html
+ * que el script de previsualización de Figma controla directamente. La página
+ * expone un registro de cada archivo que coincide con `storiesGlob` en
+ * window.__FIGMA__.stories para que la superficie de diseño pueda importar y
+ * montar dinámicamente cada entrada en su propia vista de cuadrícula.
  *
- * Dev-only: `apply: 'serve'` gates the plugin to `vite dev`. Prod
- * builds (`vite build`) skip it entirely so the route doesn't leak
- * into shipped bundles.
+ * Solo en desarrollo: `apply: 'serve'` limita el plugin a `vite dev`. Las
+ * compilaciones de producción (`vite build`) lo omiten por completo para que la
+ * ruta no se filtre en los paquetes distribuidos.
  */
 function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin {
   const storiesGlob = Array.isArray(options.storiesGlob) ? options.storiesGlob : [options.storiesGlob]
@@ -399,10 +398,10 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
 }
 
 /**
- * Reports the sources of dependencies linked from outside node_modules (pnpm
- * or npm workspaces, `file:`, `link:`) under `node_modules/<name>/`, the way
- * installed packages appear in sourcemaps. Vite otherwise reports their real
- * path, such as `libraries/<name>/`.
+ * Informa las fuentes de las dependencias vinculadas desde fuera de node_modules
+ * (workspaces de pnpm o npm, `file:`, `link:`) bajo `node_modules/<name>/`, tal
+ * como aparecen los paquetes instalados en los sourcemaps. De lo contrario, Vite
+ * informa su ruta real, como `libraries/<name>/`.
  */
 function figmaLinkedPackageSourcemaps(): Plugin {
   const packageJson = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, 'package.json'), 'utf8'))
@@ -432,7 +431,7 @@ function figmaLinkedPackageSourcemaps(): Plugin {
         return { map: JSON.parse(fs.readFileSync(mapFile, 'utf8')), mapDir: path.dirname(mapFile) }
       }
     } catch { }
-    // Without a usable input map, map every line to itself.
+    // Sin un mapa de entrada utilizable, mapea cada línea a sí misma.
     const mappings = code.split('\n').map((_, i) => (i ? 'AACA' : 'AAAA'))
     const map = { version: 3, sources: [file], sourcesContent: [code], names: [], mappings: mappings.join(';') }
     return { map, mapDir: path.dirname(file) }
@@ -442,7 +441,7 @@ function figmaLinkedPackageSourcemaps(): Plugin {
     name: 'figma-linked-package-sourcemaps',
     enforce: 'pre',
     load(id) {
-      // Leave queried imports such as ?raw and ?url to Vite's own loaders.
+      // Deja las importaciones consultadas como ?raw y ?url a los cargadores propios de Vite.
       if (id.includes('?') || !/\.[cm]?[jt]sx?$/.test(id) || !installedPath(id)) return null
 
       const code = fs.readFileSync(id, 'utf8')

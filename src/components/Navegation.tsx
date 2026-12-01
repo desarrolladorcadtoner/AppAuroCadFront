@@ -19,10 +19,11 @@ interface NavegationProps {
     selectedDepartmentId: number | null;
     onSelectDepartment: (idDepartamento: number) => void;
     helpOpen: boolean;
+    onShowCharacter: (text: string) => void;
 }
 
 // Navegación principal, filtros de área, favoritos y ayuda.
-function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal, selectedDepartmentId, onSelectDepartment, helpOpen }: NavegationProps) {
+function Navegation({ reset, menuRef, view, setView, category, setCategory, categories, favorites, menu, setMenu, setModal, selectedDepartmentId, onSelectDepartment, helpOpen, onShowCharacter }: NavegationProps) {
     // Guarda los departamentos para construir el menú desplegable.
     const [departamentosData, setDepartamentosData] = useState<Departamento[]>([])
 
@@ -121,7 +122,10 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                         className={`nav-item ${menu === "notifications" ? "active" : ""}`}
                         aria-expanded={menu === "notifications"}
                         aria-label={`Notificaciones, ${notifications.length} sin leer`}
-                        onClick={() => setMenu(menu === "notifications" ? null : "notifications")}
+                        onClick={() => {
+                            onShowCharacter("Ahora no joven, estamos trabajando en eso");
+                            setMenu(null);
+                        }}
                     >
                         <Icon name="bell" size={20} />
                         <span>Notificaciones</span>
@@ -164,7 +168,7 @@ function Navegation({ reset, menuRef, view, setView, category, setCategory, cate
                 <button
                     className={`nav-item ${helpOpen ? "active" : ""}`}
                     onClick={() => {
-                        setModal({ type: "help" });
+                        onShowCharacter("");
                         setMenu(null);
                     }}
                 >

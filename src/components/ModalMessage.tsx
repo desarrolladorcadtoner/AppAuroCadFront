@@ -78,9 +78,11 @@ function ModalMessage({ modal, setModal, favorites, toggleFavorite }: ModalCadPr
             )}
             {modal?.type === "help" && (
                 <>
-                    <div className="modal-icon blue">
-                        <Icon name="help" size={32} />
-                    </div>
+                    <img
+                        className="modal-help-image"
+                        src="/images/Dany_ayuda.png"
+                        alt="Ayuda"
+                    />
                     <span className="modal-eyebrow">CENTRO DE AYUDA</span>
                     <h2>Tu portal, más sencillo</h2>
                     <p>Accede a las herramientas de CADTONER desde un solo lugar.</p>

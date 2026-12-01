@@ -818,6 +818,16 @@
   background: #fce6ee;
   color: #b5005a;
 }
+
+.modal-help-image {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 23px;
+  display: block;
+}
+
 .modal-eyebrow {
   font-size: 10px;
   text-transform: uppercase;
@@ -1236,6 +1246,118 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ===== Popup de personaje con bocadillo (viñeta) ===== */
+.character-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 32px 32px;
+  pointer-events: none;
+  animation: character-popup-in 0.4s ease-out;
+}
+
+.character-popup-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 520px;
+  pointer-events: auto;
+}
+
+.character-popup-image {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 16px rgba(7, 60, 108, 0.3));
+}
+
+.character-popup-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #00a6dc;
+  border-radius: 18px 18px 4px 18px;
+  padding: 16px 22px;
+  box-shadow: 0 12px 36px rgba(7, 60, 108, 0.2);
+  margin-bottom: 24px;
+  max-width: 360px;
+}
+
+/* Cola del bocadillo apuntando hacia la imagen (a la derecha). */
+.character-popup-bubble::before {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: 18px;
+  border-width: 10px 0 10px 12px;
+  border-style: solid;
+  border-color: transparent transparent transparent #00a6dc;
+}
+
+.character-popup-bubble::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  bottom: 20px;
+  border-width: 8px 0 8px 10px;
+  border-style: solid;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.character-popup-text {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #121b49;
+  letter-spacing: -0.2px;
+}
+
+@keyframes character-popup-in {
+  from {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .character-popup {
+    justify-content: center;
+    padding: 0 16px 24px;
+  }
+  .character-popup-card {
+    flex-direction: column-reverse;
+    align-items: center;
+    max-width: 320px;
+  }
+  .character-popup-bubble {
+    margin-bottom: 8px;
+    margin-top: 0;
+    border-radius: 18px 18px 18px 4px;
+  }
+  .character-popup-bubble::before,
+  .character-popup-bubble::after {
+    right: 50%;
+    bottom: auto;
+    top: -20px;
+    transform: translateX(50%);
+    border-width: 0 10px 12px 10px;
+    border-color: transparent transparent #00a6dc transparent;
+  }
+  .character-popup-bubble::after {
+    top: -17px;
+    border-color: transparent transparent #ffffff transparent;
+    border-width: 0 8px 10px 8px;
   }
 }
 
