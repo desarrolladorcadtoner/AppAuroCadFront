@@ -20,8 +20,8 @@ export default function App() {
   const [modal, setModal] = useState<Modal>(null);
   const [characterPopup, setCharacterPopup] = useState<{ text: string; image: string } | null>(null);
   const characterToggle = useRef(0);
-  // Guarda el catálogo completo que se muestra cuando no hay un departamento seleccionado.
-  const [appCatalog, setAppCatalog] = useState<Application[]>(applications);
+  // Guarda las tarjetas del catálogo general que tienen descripción y URL del API.
+  const [appCatalog, setAppCatalog] = useState<Application[]>([]);
   // null significa que no hay filtro; [] significa que el departamento no tiene menús.
   const [departmentApps, setDepartmentApps] = useState<Application[] | null>(null);
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<number | null>(null);
@@ -44,20 +44,20 @@ export default function App() {
         if (cancelled) return;
 
         setAppCatalog(
-          applications.map((app) => {
+          applications.flatMap((app) => {
             const remoteApp = menuById.get(app.id);
-            if (!remoteApp) return app;
+            const description = remoteApp?.MenuDescripcion?.trim();
+            const href = remoteApp?.MenuUrl?.trim();
 
-            // Combina la apariencia local con la descripción y URL que devuelve el API.
-            return {
-              ...app,
-              description: remoteApp.MenuDescripcion?.trim() || undefined,
-              href: remoteApp.MenuUrl?.trim() || undefined,
-            };
+            // Solo incluye tarjetas que tengan descripción y URL recibidas del API.
+            if (!description || !href) return [];
+
+            // Combina los datos visuales locales con la información completa del API.
+            return [{ ...app, description, href }];
           }),
         );
       } catch (error) {
-        // Si falla esta consulta, el catálogo base permanece visible.
+        // Si falla esta consulta, no muestra tarjetas sin verificar con el API.
         console.error("No se pudo cargar el menú de aplicaciones.", error);
       }
     };
@@ -136,23 +136,29 @@ export default function App() {
       const localAppsById = new Map(applications.map((app) => [app.id, app]));
       // El API devuelve la lista dentro de data.menus; esa lista define qué tarjetas mostrar.
       const menus = response.data.menus ?? [];
-      const selectedApps = menus.map((item) => {
+      const selectedApps = menus.flatMap((item) => {
+        const description = item.MenuDescripcion?.trim();
+        const href = item.MenuUrl?.trim();
+
+        // Omite los menús del departamento si el API no envía descripción o URL.
+        if (!description || !href) return [];
+
         const localApp = localAppsById.get(item.MenuId);
         // Combina el contenido del API con la apariencia local o valores visuales genéricos.
-        return {
+        return [{
           id: item.MenuId,
-          name: localApp?.name ?? item.MenuDescripcion,
-          description: item.MenuDescripcion?.trim() || undefined,
-          href: item.MenuUrl?.trim() || undefined,
+          name: localApp?.name ?? description,
+          description,
+          href,
           icon: localApp?.icon ?? "folder",
           color: localApp?.color ?? "gray",
           category: localApp?.category ?? "Operaciones",
           branded: localApp?.branded,
-        } satisfies Application;
+        } satisfies Application];
       });
 
       setDepartmentApps(selectedApps);
-      if (selectedApps.length === 0) {
+      if (menus.length === 0) {
         // Muestra el mensaje recibido sin añadirle texto cuando el API no devuelve menús.
         setEmptyDepartmentMessage(
           response.message ?? "Tu departamento aún no cuenta con menús asignados.",
